@@ -1,6 +1,5 @@
-import React, {FC, PropsWithChildren} from 'react';
+import React, { FC, PropsWithChildren, CSSProperties } from 'react';
 import styled from 'styled-components';
-// import convertSizeValue from '../../../util/convertSizeValue';
 import { Consumer, Provider, createSizes } from '../../context/AutoSizeContext';
 import useSizeId from '../../hooks/useSizeId';
 
@@ -9,10 +8,9 @@ type ElementProps = {
   Width?: string | number;
 };
 
-const Element = styled.div<ElementProps>(({ Height, Width }) => ({
-  height: Height, // convertSizeValue(Height),
-  width: Width, // convertSizeValue(Width),
-}));
+const StyledDiv = styled.div`
+  box-sizing: border-box;
+`;
 
 type CanvasProps = PropsWithChildren<ElementProps>;
 
@@ -34,15 +32,22 @@ const Canvas: FC<CanvasProps> = ({ Height = 'Auto', Width = 'Auto', children }) 
         setHeightOf(sizeId, Height);
         setWidthOf(sizeId, Width);
 
-        console.log('Height', getHeightOf(sizeId)?.cssValue);
-        console.log('Width', getWidthOf(sizeId)?.cssValue);
-
+        const height = getHeightOf(sizeId)?.cssValue || 'auto';
+        const width = getWidthOf(sizeId)?.cssValue || 'auto';
+        const style: CSSProperties = {
+          height: height as string | number,
+          width: width as string | number,
+        };
+        
         return (
-          <Element className="Canvas" Height={getHeightOf(sizeId)?.cssValue} Width={getWidthOf(sizeId)?.cssValue}>
+          <StyledDiv
+            className="Canvas"
+            style={style}
+          >
             <Provider value={createSizes()}>
               {children}
             </Provider>
-          </Element>
+          </StyledDiv>
         );
       }}
     </Consumer>

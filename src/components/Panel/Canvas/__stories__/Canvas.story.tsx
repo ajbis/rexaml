@@ -1,66 +1,22 @@
-import React, {CSSProperties} from 'react';
-import styled from 'styled-components';
-import { withA11y } from '@storybook/addon-a11y';
-import Page from '../../../Page/Page';
+import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
 import Canvas from '../index';
+import Rectangle from '../../../Shapes/Rectangle';
 
-type ContentProps = {
-  background?: CSSProperties['background'];
-};
-
-export default {
+const meta = {
   title: 'Panel/Canvas',
   component: Canvas,
-  decorators: [ withA11y ],
-};
+} satisfies Meta<typeof Canvas>;
 
-const Content = styled.div<ContentProps>(({ background }) => ({
-  background,
-  height: '100%',
-  width: '100&',
-}));
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const canvas = () => {
-  const heightType = 'Number'; // select('Height type', ['Auto', '*', 'Number'], 'Auto');
-  const heightTitle = heightType === 'Number' ?
-    'Height in pixels' :
-    'Height is proportional';
-
-  const widthType = 'Number'; // select('Width type', ['Auto', '*', 'Number'], 'Auto');
-  const widthTitle = widthType === 'Number' ?
-    'Width in pixels' :
-    'Width is proportional';
-
-  const heightValue = 1;
-  const widthValue = 1;
-
-  // const heightValue = number(
-  //   heightType === 'Auto' ? 'Height value ignored' : heightTitle,
-  //   heightType === 'Number' ? 100 : 1
-  // );
-  //
-  // const widthValue = number(
-  //   widthType === 'Auto' ? 'Width value ignored' : widthTitle,
-  //   widthType === 'Number' ? 100 : 1
-  // );
-
-  const height = heightType !== 'Number' ? `${!heightValue || heightValue === 1 ? '' : heightValue}*` : heightValue;
-  const width = widthType !== 'Number' ? `${!widthValue || widthValue === 1 ? '' : widthValue}*` : widthValue;
-
-  return (
-    <Page>
-      <Canvas
-        Height={height}
-        Width={width}
-      >
-        <Content background="red">Canvas 1</Content>
-      </Canvas>
-      <Canvas
-        Height={height}
-        Width={width}
-      >
-        <Content background="green">Canvas 2</Content>
-      </Canvas>
-    </Page>
-  );
+export const Default: Story = {
+  render: () => (
+    <Canvas Height={400} Width={600}>
+      <Rectangle Height={100} Width={100} Fill="#0078d4" />
+      <Rectangle Height={80} Width={120} Fill="#50e6ff" />
+      <Rectangle Height={60} Width={80} Fill="#107c10" />
+    </Canvas>
+  ),
 };
