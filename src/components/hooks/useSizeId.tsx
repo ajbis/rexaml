@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 let sizeId = 0;
 
-export default (): number => {
+const useSizeId = (): number => {
   const ref = useRef<number>();
 
   if (!ref.current) {
@@ -12,3 +12,5 @@ export default (): number => {
 
   return sizeId;
 };
+
+export default useSizeId;
